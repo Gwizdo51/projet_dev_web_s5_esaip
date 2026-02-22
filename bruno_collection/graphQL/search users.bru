@@ -1,0 +1,43 @@
+meta {
+  name: search users
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query SearchUsers(
+    $nameContains: String
+    $recipesAmount: Int
+    $recipesPage: Int
+  ) {
+    users(nameContains: $nameContains) {
+      id
+      name
+      recipeCount
+      recipes(
+        amount: $recipesAmount
+        page: $recipesPage
+      ) {
+        title
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "nameContains": "ha",
+    "recipesAmount": 5,
+    "recipesPage": 0
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,52 @@
+meta {
+  name: users
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query UsersQuery {
+    users {
+      id,
+      name,
+      recipes {
+        title,
+        id,
+        author {
+          name
+        }
+        category {
+          id,
+          label,
+          recipes {
+            title
+          }
+        },
+        steps {
+          number,
+          instructions,
+          recipe {
+            title
+          }
+        },
+        ingredients {
+          id,
+          label,
+          recipes {
+            title
+          }
+        }
+      }
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

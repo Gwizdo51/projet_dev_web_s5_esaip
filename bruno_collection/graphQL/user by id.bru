@@ -1,0 +1,37 @@
+meta {
+  name: user by id
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query UserById($id: ID!) {
+    user(id: $id) {
+      name
+      recipes {
+        title
+      }
+      reviews {
+        stars
+        message
+      }
+      imageUrl
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "2"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

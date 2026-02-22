@@ -1,0 +1,89 @@
+networks:
+  net:
+    name: "recipes_servers_net"
+
+services:
+
+  # database:
+  #   container_name: "recipes_database"
+  #   networks:
+  #   - "net"
+  #   image: "postgres:17.6"
+  #   volumes:
+  #   - "/srv/docker_data/recipes/db_postgres:/var/lib/postgresql/data"
+  #   environment:
+  #     POSTGRES_PASSWORD: "123456789"
+  #     POSTGRES_USER: "recipes"
+  #   healthcheck:
+  #     test:
+  #     - "CMD-SHELL"
+  #     - "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_USER"
+  #     start_period: "60s"
+  #     interval: "5s"
+  #     timeout: "5s"
+  #     retries: 12
+  #   ports:
+  #   - "5432:5432"
+  #   user: "1000:1000"
+  #   # entrypoint: "bash"
+  #   # restart: unless-stopped
+  database:
+    container_name: "recipes_database"
+    networks:
+    - "net"
+    image: "mariadb:11.8.3"
+    # env_file: "../../dbk_app/.env" # useless here -> the "env_file" directive can only be used to set variables inside the running container
+    # solution -> hard copy the values from the .env file
+    volumes:
+    # - "/srv/docker_data/recipes/db_maria:/var/lib/mysql" # modify if necessary
+    - "recipes_database:/var/lib/mysql"
+    environment:
+      MARIADB_ROOT_PASSWORD: "987654321"
+      MARIADB_DATABASE: "recipes"
+      MARIADB_USER: "recipes"
+      MARIADB_PASSWORD: "123456789"
+    # open the 3306 port to allow accessing the database from outside Docker
+    ports:
+    - "3306:3306"
+    healthcheck:
+      test:
+      - "CMD"
+      - "healthcheck.sh"
+      - "--connect"
+      - "--innodb_initialized"
+      start_period: "60s"
+      interval: "5s"
+      timeout: "5s"
+      retries: 12
+    # run as the user that cloned the repository (replace if necessary)
+    user: "1000:1000"
+    # restart: "unless-stopped"
+
+  django:
+    container_name: "recipes_django"
+    depends_on:
+      database:
+        condition: "service_healthy"
+    networks:
+    - "net"
+    build:
+      context: "../"
+      target: "django_image"
+    image: "recipes/django"
+    volumes:
+    - "../../recipes_django_admin:/app"
+    ports:
+    - "8000:8000"
+    user: "1000:1000"
+    working_dir: "/app"
+    tty: true
+    stdin_open: true
+    command:
+    # - "bash"
+    - "python"
+    - "manage.py"
+    - "runserver"
+    - "0.0.0.0:8000"
+
+volumes:
+  recipes_database:

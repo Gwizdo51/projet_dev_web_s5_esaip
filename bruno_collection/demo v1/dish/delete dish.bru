@@ -1,0 +1,15 @@
+meta {
+  name: delete dish
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{base_url_v1}}/dish/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

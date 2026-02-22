@@ -1,0 +1,4 @@
+Django==5.2.6
+# psycopg[binary]==3.2.10 # PostgreSQL
+mysqlclient==2.2.7 # MySQL / MariaDB
+django-unfold==0.67.0

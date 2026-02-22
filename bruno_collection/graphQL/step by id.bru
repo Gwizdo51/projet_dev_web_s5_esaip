@@ -1,0 +1,28 @@
+meta {
+  name: step by id
+  type: graphql
+  seq: 10
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query StepById {
+    step(id: "3") {
+      id
+      number
+      instructions,
+      recipe {
+        title
+      }
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

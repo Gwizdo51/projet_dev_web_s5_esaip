@@ -1,0 +1,23 @@
+meta {
+  name: sign in
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/auth/signin
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "john.doe@mail.local",
+    "password": "azerty1234"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,28 @@
+meta {
+  name: ingredient by id
+  type: graphql
+  seq: 9
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query IngredientById {
+    ingredient(id: "1") {
+      id
+      label
+      recipes {
+        title
+      }
+      imageUrl
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,40 @@
+meta {
+  name: review by id
+  type: graphql
+  seq: 12
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query ReviewById($id: ID!) {
+    review(id: $id) {
+      stars
+      message
+      recipe {
+        id
+        title
+        author {
+          name
+        }
+      }
+      author {
+        name
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "1"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

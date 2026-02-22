@@ -1,0 +1,34 @@
+meta {
+  name: recipe by id
+  type: graphql
+  seq: 7
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query RecipeById($id: ID!) {
+    recipe(id: $id) {
+      id
+      title
+      reviews {
+        stars
+      }
+      imageUrl
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "1"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

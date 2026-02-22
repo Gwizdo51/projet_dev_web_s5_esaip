@@ -1,0 +1,36 @@
+meta {
+  name: ingredients
+  type: graphql
+  seq: 8
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query IngredientsQuery {
+    ingredients {
+      id
+      label
+      recipes {
+        id
+        title
+        steps {
+          number
+          instructions
+        }
+        author {
+          name
+        }
+        imageUrl
+      }
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

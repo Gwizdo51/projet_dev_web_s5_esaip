@@ -1,0 +1,29 @@
+meta {
+  name: category by id
+  type: graphql
+  seq: 5
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query CategoryByID {
+    category(id: "1") {
+      id
+      label
+      recipes {
+        id,
+        title
+      }
+      imageUrl
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

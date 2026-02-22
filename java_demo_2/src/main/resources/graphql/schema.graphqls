@@ -1,0 +1,100 @@
+# DATA TYPES
+
+type User {
+    id: ID!
+    name: String!
+    imageUrl: String
+    recipeCount: Int!
+    recipes(
+        amount: Int = 0
+        page: Int = 0
+    ): [Recipe!]!
+#    reviewCount: Int!
+    reviews: [Review!]!
+#    ownRecipesAverageRating: Float
+}
+
+type Recipe {
+    id: ID!
+    title: String!
+    description: String!
+    imageUrl: String
+    author: User!
+    category: Category!
+#    ingredientCount: Int!
+    ingredients: [Ingredient!]!
+#    stepCount: Int!
+    steps: [Step!]!
+#    reviewCount: Int!
+#    meanRating: Float
+    reviews: [Review!]!
+}
+
+type Category {
+    id: ID!
+    label: String!
+    imageUrl: String
+#    recipeCount: Int!
+    recipes: [Recipe!]!
+}
+
+type Ingredient {
+    id: ID!
+    label: String!
+    imageUrl: String
+#    recipeCount: Int!
+    recipes: [Recipe!]!
+}
+
+type Step {
+    id: ID!
+    number: Int!
+    instructions: String!
+    recipe: Recipe!
+}
+
+#type Picture {
+#    id: ID!
+#    url: String!
+#}
+
+type Review {
+    id: ID!
+    stars: Int!
+    message: String
+    author: User!
+    recipe: Recipe!
+}
+
+# QUERY ENTRYPOINTS
+
+type Query {
+    users(nameContains: String = ""): [User!]!
+    user(id: ID!): User
+    recipes: [Recipe!]!
+    recipe(id: ID!): Recipe
+    categories: [Category!]!
+    category(id: ID!): Category
+    ingredients: [Ingredient!]!
+    ingredient(id: ID!): Ingredient
+    step(id: ID!): Step
+#    picture(id: ID!): Picture
+    review(id: ID!): Review
+}
+
+# MUTATIONS
+
+#input AddRecipeInput {
+#    title: String!
+#    description: String!
+#    authorId: ID!
+#    categoryId: ID!
+#}
+#
+#input AddCategoryInput {
+#    label: String!
+#}
+
+#type Mutation {
+#    addCategory(category: AddCategoryInput!): String!
+#}

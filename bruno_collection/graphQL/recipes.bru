@@ -1,0 +1,41 @@
+meta {
+  name: recipes
+  type: graphql
+  seq: 6
+}
+
+post {
+  url: {{base_url_graphql}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query RecipesQuery {
+    recipes {
+      title
+      description
+      imageUrl
+      author {
+        name
+        recipes {
+          title
+        }
+      }
+      category {
+        label,
+        recipes {
+          title
+        }
+      }
+      steps {
+        number
+        instructions
+      }
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
