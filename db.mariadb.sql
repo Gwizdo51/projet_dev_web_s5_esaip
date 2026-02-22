@@ -100,10 +100,10 @@ ALTER TABLE `recipes_period` ADD CONSTRAINT `recipes_period_recipe_id_abcd1234_f
 -- --------- --
 
 -- users
-INSERT INTO `recipes_user` (`id`, `name`, `email`, `image_url`) VALUES
-(1, 'Alice', 'alice@example.com', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTpvRRub-ODLG5AAHLD4g1Hyx1X1RAbvUPuBpdM1whwQqdOOQiZzfSvuDtGrRgADTc-HMNwlumHxyAG4GFg7IKcs25oU0D2Qm9lWmwBpz0'),
-(2, 'Bob', 'bob@example.com', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQi0PDfyyodLAdbPjWwlzDCl2cVsAJdXsOUZu_z1K6uVBYyJsXP0AdiIWAxnQGqzYM9eTDcc-JOlxILrdfj4GqfHEkwFwaO_m0bER0TRQ'),
-(3, 'Charlie', 'charlie@example.com', 'https://i0.wp.com/www.smptheatre.co.uk/wp-content/uploads/2017/03/img-funny-parrot-getting-shot-couple-of-times-141.jpg?fit=1200%2C675&ssl=1');
+INSERT INTO `recipes_user` (`id`, `name`, `email`, `password`, `image_url`) VALUES
+(1, 'Alice', 'alice@example.com', 'azerty', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTpvRRub-ODLG5AAHLD4g1Hyx1X1RAbvUPuBpdM1whwQqdOOQiZzfSvuDtGrRgADTc-HMNwlumHxyAG4GFg7IKcs25oU0D2Qm9lWmwBpz0'),
+(2, 'Bob', 'bob@example.com', 'azerty', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQi0PDfyyodLAdbPjWwlzDCl2cVsAJdXsOUZu_z1K6uVBYyJsXP0AdiIWAxnQGqzYM9eTDcc-JOlxILrdfj4GqfHEkwFwaO_m0bER0TRQ'),
+(3, 'Charlie', 'charlie@example.com', 'azerty', 'https://i0.wp.com/www.smptheatre.co.uk/wp-content/uploads/2017/03/img-funny-parrot-getting-shot-couple-of-times-141.jpg?fit=1200%2C675&ssl=1');
 
 -- categories
 INSERT INTO `recipes_category` (`id`, `label`) VALUES

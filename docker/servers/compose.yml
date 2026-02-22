@@ -1,3 +1,5 @@
+name: "recipes"
+
 networks:
   net:
     name: "recipes_servers_net"
@@ -36,7 +38,7 @@ services:
     # solution -> hard copy the values from the .env file
     volumes:
     # - "/srv/docker_data/recipes/db_maria:/var/lib/mysql" # modify if necessary
-    - "recipes_database:/var/lib/mysql"
+    - "database:/var/lib/mysql"
     environment:
       MARIADB_ROOT_PASSWORD: "987654321"
       MARIADB_DATABASE: "recipes"
@@ -56,7 +58,7 @@ services:
       timeout: "5s"
       retries: 12
     # run as the user that cloned the repository (replace if necessary)
-    user: "1000:1000"
+    # user: "1000:1000"
     # restart: "unless-stopped"
 
   django:
@@ -71,7 +73,7 @@ services:
       target: "django_image"
     image: "recipes/django"
     volumes:
-    - "../../recipes_django_admin:/app"
+    - "../../django_admin:/app"
     ports:
     - "8000:8000"
     user: "1000:1000"
@@ -86,4 +88,4 @@ services:
     - "0.0.0.0:8000"
 
 volumes:
-  recipes_database:
+  database:
